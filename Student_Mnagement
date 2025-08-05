@@ -1,0 +1,96 @@
+class StudentDatabase:
+    student_list = {}
+        
+
+class Student:
+    def __init__(self,student_id,name,department,is_enrolled):
+        self.__student_id= student_id
+        self.__name = name
+        self.__department = department
+        self.__is_enrolled = is_enrolled
+
+    def add_student(self):
+        StudentDatabase.student_list[self.__student_id] = self
+
+    @classmethod    
+    def enroll(cls,student_id):
+        student = StudentDatabase.student_list.get(student_id)
+        if not student:
+            print(f"Error: Student ID {student_id} not found.")
+            return
+        if not student.__is_enrolled :
+            student.__is_enrolled = True
+        else:
+            print("Student Already Enrolled")
+
+    @classmethod    
+    def drop_student(cls,student_id):
+        student = StudentDatabase.student_list.get(student_id)
+        if not student:
+            print(f"Error: Student ID {student_id} not found.")
+            return
+        if  student.__is_enrolled :
+            student.__is_enrolled = False
+        else:
+            print("Student Not Enrolled Yet")
+    def per_student(self):
+        print(f"Student Name : {self.__name}")
+        print(f"Student ID : {self.__student_id}")
+        print(f"Student Department : {self.__department}")
+        print(f"Student Enrollment Status : {self.__is_enrolled}")
+        print()
+        
+    @staticmethod
+    def view_student_info():
+        if not StudentDatabase.student_list:
+            print("No students found.")
+        else:
+            print("\nStudent List\n")
+            for st in StudentDatabase.student_list.values():
+                st.per_student()
+
+
+    def __repr__(self):
+        return f"Name: {self.name}, ID: {self.student_id}, Dept: {self.department}, Enrollment: {self.is_enrolled}"
+
+
+
+rohit = Student(1080, "Rohit", "English" ,False )
+rohit.add_student()
+mohit = Student(1081, "Mohit", "English" ,False )
+mohit.add_student()
+mohit.enroll(1081)
+yohit = Student(1082, "Yohit", "Math" ,True )
+yohit.add_student()
+yohit.enroll(1082)
+
+while True:
+        print("\n--- Student Management Menu ---")
+        print("1. View All Students")
+        print("2. Enroll Student")
+        print("3. Drop Student")
+        print("4. Exit")
+
+        c = input("Enter your choice (1-4): ")
+
+        if c == '1':
+            if not StudentDatabase.student_list:
+                print("No students in the database.")
+            else:
+                Student.view_student_info()
+
+        elif c == '2':
+            id = int(input("Please Input the student ID for enrollment :"))
+            Student.enroll(id)
+
+        elif c == '3':
+            ide = int(input("Please Input the student ID for Drop out :"))
+            Student.drop_student(ide)
+
+        elif c == '4':
+            print("Exiting program.")
+            break
+
+        else:
+            print("Invalid choice. Please enter a number between 1 and 4.")
+
